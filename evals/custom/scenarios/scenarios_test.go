@@ -14,7 +14,8 @@ import (
 
 // allScenarioIDs is every scenario ID (order-insensitive): the U3 core, the
 // U4 SDK registrations, the U5 Collector, OTTL, and semconv registrations, and
-// the U6 Kubernetes registrations, and the AWS Lambda registrations.
+// the U6 Kubernetes registrations, the AWS Lambda registrations, and the
+// Linux system package registrations.
 var allScenarioIDs = []string{
 	GoHTTPID, GoLogsID, NodeHTTPID,
 	PythonHTTPID, JavaHTTPID, RubyHTTPID, PHPHTTPID, ScalaHTTPID,
@@ -37,6 +38,11 @@ var allScenarioIDs = []string{
 	LambdaGoUpstreamLayersID,
 	LambdaRustDash0LayerID,
 	LambdaRustUpstreamLayersID,
+	LinuxPackagesJavaDash0ID, LinuxPackagesJavaOpenTelemetryID,
+	LinuxPackagesNodejsDash0ID, LinuxPackagesNodejsOpenTelemetryID,
+	LinuxPackagesPythonDash0ID, LinuxPackagesPythonOpenTelemetryID,
+	LinuxPackagesDotnetDash0ID, LinuxPackagesDotnetOpenTelemetryID,
+	LinuxPackagesRubyDash0ID,
 }
 
 // instrumentationSelectable is every otel-instrumentation scenario reachable
@@ -48,6 +54,11 @@ var instrumentationSelectable = []string{
 	NextJSHTTPID, BrowserHTTPID,
 	RustHTTPID, RustLogsID, RustEnrichmentID, RustMetricsID, RustResourceID, RustGRPCID,
 	PythonRetiredInstrumentationUpgradeID,
+	LinuxPackagesJavaDash0ID, LinuxPackagesJavaOpenTelemetryID,
+	LinuxPackagesNodejsDash0ID, LinuxPackagesNodejsOpenTelemetryID,
+	LinuxPackagesPythonDash0ID, LinuxPackagesPythonOpenTelemetryID,
+	LinuxPackagesDotnetDash0ID, LinuxPackagesDotnetOpenTelemetryID,
+	LinuxPackagesRubyDash0ID,
 }
 
 // The registry completeness test (R17), in both directions: every dedicated

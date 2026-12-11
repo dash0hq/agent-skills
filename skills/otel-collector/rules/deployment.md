@@ -40,6 +40,13 @@ Either way, the remaining steps do not apply.
 If **no** — use [Docker Compose or a binary](./deployment/raw-manifests.md#docker-compose-for-local-development) for local development, or a system service for bare-metal hosts.
 The remaining steps apply only to Kubernetes.
 
+On a Linux host whose applications are instrumented with [system packages](../../otel-instrumentation/rules/platforms/linux-packages.md), decide whether the host needs a Collector at all:
+
+- The applications use the [Dash0 packages](../../otel-instrumentation/rules/platforms/linux-packages-dash0.md) — no Collector: each process exports to Dash0 directly.
+- The applications use the [upstream OpenTelemetry packages](../../otel-instrumentation/rules/platforms/linux-packages-opentelemetry.md) and telemetry must fan out to more than one backend, or the host's services must share 1 egress point — run the Collector as a system service on the host.
+  Install the `otelcol-contrib` DEB or RPM from the [opentelemetry-collector-releases](https://github.com/open-telemetry/opentelemetry-collector-releases/releases) page; it installs the `otelcol-contrib` systemd service, which reads `/etc/otelcol-contrib/config.yaml`.
+  Keep the `otlp` receiver on `127.0.0.1:4317` and `127.0.0.1:4318`, where the agents export by default, and restart the service with `sudo systemctl restart otelcol-contrib` after every configuration change.
+
 ### 3. Is Dash0 the observability backend?
 
 If **yes** and you do not need custom Collector pipelines (custom processors, connectors, or non-standard receivers) — use the **[Dash0 Kubernetes Operator](./deployment/dash0-operator.md)**.

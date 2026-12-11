@@ -79,7 +79,10 @@ Do not disable `gpgcheck` or `repo_gpgcheck`.
 
 ### In a Dockerfile
 
-Keep the whole setup in 1 `RUN` instruction:
+Keep the whole setup in 1 `RUN` instruction.
+Pick the template by the package manager of the final stage's base image: `apt-get` for Debian and Ubuntu, `dnf` for Fedora, RHEL, Red Hat Universal Base Image (UBI), Rocky Linux, AlmaLinux, and Amazon Linux 2023.
+
+On Debian and Ubuntu:
 
 ```dockerfile
 FROM eclipse-temurin:21-jre
@@ -91,6 +94,19 @@ RUN apt-get update \
  && apt-get update \
  && apt-get install -y --no-install-recommends dash0-injector dash0-java-autoinstrumentation \
  && rm -rf /var/lib/apt/lists/*
+```
+
+On RPM-based distributions:
+
+```dockerfile
+FROM registry.access.redhat.com/ubi9/ubi:9.9
+RUN dnf install -y java-21-openjdk-headless \
+ && mkdir -p /etc/pki/rpm-gpg \
+ && curl -fsSL https://packages.dash0.com/dash0.asc -o /etc/pki/rpm-gpg/RPM-GPG-KEY-dash0 \
+ && printf '[dash0]\nname=Dash0\nbaseurl=https://packages.dash0.com/rpm/packages\nenabled=1\ngpgcheck=1\nrepo_gpgcheck=1\ngpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-dash0\n' \
+      > /etc/yum.repos.d/dash0.repo \
+ && dnf install -y dash0-injector dash0-java-autoinstrumentation \
+ && dnf clean all
 ```
 
 Place it in the final stage, after every build step; see [baking the packages into an image](./linux-packages.md#baking-the-packages-into-an-image).
@@ -150,29 +166,6 @@ These variables have **no effect** under the shipped file:
 
 **Point the endpoint at an OTLP/HTTP port.**
 A Collector's OTLP/gRPC port 4317 receives HTTP requests it cannot parse, and the services report nothing.
-
-### Sampling
-
-The Java and Python files pin `always_on`.
-The Node.js, .NET, and Ruby files declare no sampler, so their SDKs fall back to `parentbased_always_on` and drop every trace whose inbound `traceparent` carries an unsampled flag.
-To apply the `always_on` sampler the skill prescribes (see [SDK sampling](../spans.md#sampling)), add it under `tracer_provider` in each of those files:
-
-<!-- eval:skip -->
-```yaml
-# /etc/opentelemetry/nodejs/otel-config.yaml (excerpt)
-tracer_provider:
-  sampler:
-    always_on: {}
-  processors:
-    # unchanged
-```
-
-The files are conffiles, so the package manager keeps the edit on upgrade.
-In an image build, apply the edit right after installing the package:
-
-```dockerfile
-RUN sed -i 's/^tracer_provider:$/tracer_provider:\n  sampler:\n    always_on: {}/' /etc/opentelemetry/nodejs/otel-config.yaml
-```
 
 ### Using a configuration file of your own
 

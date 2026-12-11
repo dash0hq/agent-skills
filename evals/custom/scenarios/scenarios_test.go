@@ -43,6 +43,11 @@ var allScenarioIDs = []string{
 	LinuxPackagesPythonDash0ID, LinuxPackagesPythonOpenTelemetryID,
 	LinuxPackagesDotnetDash0ID, LinuxPackagesDotnetOpenTelemetryID,
 	LinuxPackagesRubyDash0ID,
+	LinuxPackagesRPMJavaDash0ID, LinuxPackagesRPMJavaOpenTelemetryID,
+	LinuxPackagesRPMNodejsDash0ID, LinuxPackagesRPMNodejsOpenTelemetryID,
+	LinuxPackagesRPMPythonDash0ID, LinuxPackagesRPMPythonOpenTelemetryID,
+	LinuxPackagesRPMDotnetDash0ID, LinuxPackagesRPMDotnetOpenTelemetryID,
+	LinuxPackagesRPMRubyDash0ID,
 }
 
 // instrumentationSelectable is every otel-instrumentation scenario reachable
@@ -59,6 +64,11 @@ var instrumentationSelectable = []string{
 	LinuxPackagesPythonDash0ID, LinuxPackagesPythonOpenTelemetryID,
 	LinuxPackagesDotnetDash0ID, LinuxPackagesDotnetOpenTelemetryID,
 	LinuxPackagesRubyDash0ID,
+	LinuxPackagesRPMJavaDash0ID, LinuxPackagesRPMJavaOpenTelemetryID,
+	LinuxPackagesRPMNodejsDash0ID, LinuxPackagesRPMNodejsOpenTelemetryID,
+	LinuxPackagesRPMPythonDash0ID, LinuxPackagesRPMPythonOpenTelemetryID,
+	LinuxPackagesRPMDotnetDash0ID, LinuxPackagesRPMDotnetOpenTelemetryID,
+	LinuxPackagesRPMRubyDash0ID,
 }
 
 // The registry completeness test (R17), in both directions: every dedicated

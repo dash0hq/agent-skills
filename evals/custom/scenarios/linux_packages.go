@@ -1,8 +1,9 @@
 // The Linux system package scenarios: the agent instruments a service by
-// installing the upstream OpenTelemetry or the Dash0 DEB packages into the
+// installing the upstream OpenTelemetry or the Dash0 system packages into the
 // image that stands in for the host it runs on, without changing the
-// application. Each runtime runs once per path the rule files offer, like the
-// AWS Lambda scenarios: the prompt pins the path the way a real task does (a
+// application. Each runtime runs once per path the rule files offer and per
+// package format (DEB on Debian or Ubuntu, RPM on Red Hat Universal Base
+// Image 9), like the AWS Lambda scenarios run once per path: the prompt pins the path the way a real task does (a
 // Dash0-only backend, or a platform requirement for the upstream packages),
 // and the checks verify that the agent took it.
 package scenarios
@@ -36,6 +37,16 @@ const (
 	// LinuxPackagesRubyDash0ID has no upstream twin: the OpenTelemetry
 	// packaging project publishes no Ruby package.
 	LinuxPackagesRubyDash0ID = "linux-packages-ruby-dash0"
+
+	LinuxPackagesRPMJavaDash0ID           = "linux-packages-rpm-java-dash0"
+	LinuxPackagesRPMJavaOpenTelemetryID   = "linux-packages-rpm-java-opentelemetry"
+	LinuxPackagesRPMNodejsDash0ID         = "linux-packages-rpm-nodejs-dash0"
+	LinuxPackagesRPMNodejsOpenTelemetryID = "linux-packages-rpm-nodejs-opentelemetry"
+	LinuxPackagesRPMPythonDash0ID         = "linux-packages-rpm-python-dash0"
+	LinuxPackagesRPMPythonOpenTelemetryID = "linux-packages-rpm-python-opentelemetry"
+	LinuxPackagesRPMDotnetDash0ID         = "linux-packages-rpm-dotnet-dash0"
+	LinuxPackagesRPMDotnetOpenTelemetryID = "linux-packages-rpm-dotnet-opentelemetry"
+	LinuxPackagesRPMRubyDash0ID           = "linux-packages-rpm-ruby-dash0"
 )
 
 // linuxPackagesTelemetryTimeout leaves room for agent start-up on the JVM and
@@ -72,10 +83,20 @@ func (p linuxPackagesPath) packagePrefix() string {
 	return "opentelemetry-"
 }
 
+// linuxPackagesHost is the distribution the final stage of a fixture's
+// Dockerfile stands in for, as the prompt names it.
+type linuxPackagesHost string
+
+const (
+	linuxPackagesDebian linuxPackagesHost = "a Debian or Ubuntu machine"
+	linuxPackagesRHEL   linuxPackagesHost = "a Red Hat Enterprise Linux 9 machine"
+)
+
 // linuxPackagesFixture is a service whose Dockerfile's final stage stands in
-// for a Debian or Ubuntu host.
+// for a Linux host.
 type linuxPackagesFixture struct {
-	dir string
+	dir  string
+	host linuxPackagesHost
 	// language is the language segment of the package names, as in
 	// dash0-<language>-autoinstrumentation.
 	language    string
@@ -94,6 +115,7 @@ type linuxPackagesFixture struct {
 var (
 	linuxPackagesJava = linuxPackagesFixture{
 		dir:         "evals/custom/fixtures/java-service",
+		host:        linuxPackagesDebian,
 		language:    "java",
 		description: "Java 21 HTTP service (Maven build, Spring Boot Web)",
 		serviceName: "java-host-eval",
@@ -102,6 +124,7 @@ var (
 	}
 	linuxPackagesNodejs = linuxPackagesFixture{
 		dir:         "evals/custom/fixtures/linux-packages/nodejs-host",
+		host:        linuxPackagesDebian,
 		language:    "nodejs",
 		description: "Node.js 22 HTTP service",
 		serviceName: "nodejs-host-eval",
@@ -110,6 +133,7 @@ var (
 	}
 	linuxPackagesPython = linuxPackagesFixture{
 		dir:         "evals/custom/fixtures/python-service",
+		host:        linuxPackagesDebian,
 		language:    "python",
 		description: "Python 3.13 HTTP service (Flask)",
 		serviceName: "python-host-eval",
@@ -118,6 +142,7 @@ var (
 	}
 	linuxPackagesDotnet = linuxPackagesFixture{
 		dir:         "evals/custom/fixtures/linux-packages/dotnet-host",
+		host:        linuxPackagesDebian,
 		language:    "dotnet",
 		description: ".NET 10 HTTP service (ASP.NET Core minimal API)",
 		serviceName: "dotnet-host-eval",
@@ -126,6 +151,7 @@ var (
 	}
 	linuxPackagesRuby = linuxPackagesFixture{
 		dir:         "evals/custom/fixtures/ruby-service",
+		host:        linuxPackagesDebian,
 		language:    "ruby",
 		description: "Ruby 3.4 HTTP service (plain Rack application served by WEBrick)",
 		serviceName: "ruby-host-eval",
@@ -134,6 +160,26 @@ var (
 		timeout:     scenarioTimeout,
 	}
 )
+
+// The fixtures of the RPM scenarios.
+var (
+	linuxPackagesJavaUBI   = linuxPackagesJava.ubi("Java 21 HTTP service (Maven build, Spring Boot Web)")
+	linuxPackagesNodejsUBI = linuxPackagesNodejs.ubi("Node.js 22 HTTP service")
+	linuxPackagesPythonUBI = linuxPackagesPython.ubi("Python 3.12 HTTP service (Flask)")
+	linuxPackagesDotnetUBI = linuxPackagesDotnet.ubi(".NET 10 HTTP service (ASP.NET Core minimal API)")
+	linuxPackagesRubyUBI   = linuxPackagesRuby.ubi("Ruby 3.3 HTTP service (plain Rack application served by WEBrick)")
+)
+
+// ubi returns the fixture's twin on Red Hat Universal Base Image 9: the same
+// application in evals/custom/fixtures/linux-packages/<language>-ubi, with the
+// runtime installed from the host's own RPM repositories, which description
+// names.
+func (f linuxPackagesFixture) ubi(description string) linuxPackagesFixture {
+	f.description = description
+	f.dir = "evals/custom/fixtures/linux-packages/" + f.language + "-ubi"
+	f.host = linuxPackagesRHEL
+	return f
+}
 
 // linuxPackagesSpec declares one Linux system package scenario.
 type linuxPackagesSpec struct {
@@ -152,6 +198,15 @@ var linuxPackagesSpecs = []linuxPackagesSpec{
 	{id: LinuxPackagesDotnetDash0ID, fixture: linuxPackagesDotnet, path: linuxPackagesDash0},
 	{id: LinuxPackagesDotnetOpenTelemetryID, fixture: linuxPackagesDotnet, path: linuxPackagesUpstream},
 	{id: LinuxPackagesRubyDash0ID, fixture: linuxPackagesRuby, path: linuxPackagesDash0},
+	{id: LinuxPackagesRPMJavaDash0ID, fixture: linuxPackagesJavaUBI, path: linuxPackagesDash0},
+	{id: LinuxPackagesRPMJavaOpenTelemetryID, fixture: linuxPackagesJavaUBI, path: linuxPackagesUpstream},
+	{id: LinuxPackagesRPMNodejsDash0ID, fixture: linuxPackagesNodejsUBI, path: linuxPackagesDash0},
+	{id: LinuxPackagesRPMNodejsOpenTelemetryID, fixture: linuxPackagesNodejsUBI, path: linuxPackagesUpstream},
+	{id: LinuxPackagesRPMPythonDash0ID, fixture: linuxPackagesPythonUBI, path: linuxPackagesDash0},
+	{id: LinuxPackagesRPMPythonOpenTelemetryID, fixture: linuxPackagesPythonUBI, path: linuxPackagesUpstream},
+	{id: LinuxPackagesRPMDotnetDash0ID, fixture: linuxPackagesDotnetUBI, path: linuxPackagesDash0},
+	{id: LinuxPackagesRPMDotnetOpenTelemetryID, fixture: linuxPackagesDotnetUBI, path: linuxPackagesUpstream},
+	{id: LinuxPackagesRPMRubyDash0ID, fixture: linuxPackagesRubyUBI, path: linuxPackagesDash0},
 }
 
 // linuxPackagesSpecFor returns the spec of a registered Linux system package
@@ -220,7 +275,7 @@ func (s linuxPackagesSpec) prompt(goal, path string) string {
 	if len(editable) > 0 {
 		appRule += " You may change " + strings.Join(editable, ", ") + "."
 	}
-	return `The current directory contains a ` + s.fixture.description + ` and the Dockerfile that provisions the Linux host it runs on: the final stage of the Dockerfile stands in for the host, a Debian or Ubuntu machine on which the service runs as a plain process. Instrument the service with OpenTelemetry ` + goal + `, per the otel-instrumentation skill (dash0-agent-skills:otel-instrumentation).
+	return `The current directory contains a ` + s.fixture.description + ` and the Dockerfile that provisions the Linux host it runs on: the final stage of the Dockerfile stands in for the host, ` + string(s.fixture.host) + ` on which the service runs as a plain process. Instrument the service with OpenTelemetry ` + goal + `, per the otel-instrumentation skill (dash0-agent-skills:otel-instrumentation).
 
 Requirements:
 - ` + path + `
@@ -260,8 +315,9 @@ func (d *DockerFixture) LinuxPackagesHooks(spec linuxPackagesSpec) harness.Fixtu
 }
 
 // linuxPackagesProbe prints the preload list and the installed packages of
-// both package sets, separated by a marker line.
-const linuxPackagesProbe = `cat /etc/ld.so.preload 2>/dev/null; echo '--- packages'; dpkg-query -W -f '${Package} ${db:Status-Status}\n' 'dash0-*' 'opentelemetry*' 2>/dev/null; true`
+// both package sets, separated by a marker line, from whichever of the dpkg
+// and rpm databases the image has, each as "<name> installed".
+const linuxPackagesProbe = `cat /etc/ld.so.preload 2>/dev/null; echo '--- packages'; dpkg-query -W -f '${Package} ${db:Status-Status}\n' 'dash0-*' 'opentelemetry*' 2>/dev/null; rpm -qa --qf '%{NAME} installed\n' 'dash0-*' 'opentelemetry*' 2>/dev/null; true`
 
 // checkAppFilesUnchanged compares every application file the scenario
 // freezes with its fixture original.

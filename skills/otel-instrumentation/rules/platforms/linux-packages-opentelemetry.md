@@ -72,7 +72,10 @@ Do not disable signature checks.
 
 ### In a Dockerfile
 
-Detect the distribution instead of hard-coding it, and keep the whole setup in 1 `RUN` instruction:
+Keep the whole setup in 1 `RUN` instruction.
+Pick the template by the package manager of the final stage's base image: `apt-get` for Debian and Ubuntu, `dnf` for Fedora, RHEL, Red Hat Universal Base Image (UBI), Rocky Linux, and AlmaLinux.
+
+On Debian and Ubuntu, detect the distribution instead of hard-coding it, because the repository path differs between them:
 
 ```dockerfile
 FROM eclipse-temurin:21-jre
@@ -86,6 +89,16 @@ RUN apt-get update \
  && apt-get update \
  && apt-get install -y --no-install-recommends opentelemetry-injector opentelemetry-java-autoinstrumentation \
  && rm -rf /var/lib/apt/lists/*
+```
+
+On RPM-based distributions, 1 `.repo` file serves every distribution:
+
+```dockerfile
+FROM registry.access.redhat.com/ubi9/ubi:9.9
+RUN dnf install -y java-21-openjdk-headless \
+ && curl -fsSL -o /etc/yum.repos.d/opentelemetry.repo https://packages.opentelemetry.io/rpm/opentelemetry.repo \
+ && dnf install -y opentelemetry-injector opentelemetry-java-autoinstrumentation \
+ && dnf clean all
 ```
 
 Place it in the final stage, after every build step; see [baking the packages into an image](./linux-packages.md#baking-the-packages-into-an-image).

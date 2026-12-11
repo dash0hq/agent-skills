@@ -43,6 +43,42 @@ func TestLinuxPackagesScenarios(t *testing.T) {
 	}
 }
 
+func TestLinuxPackagesPromptNamesTheHost(t *testing.T) {
+	deb := linuxPackagesSpecOrFail(t, LinuxPackagesJavaDash0ID).scenario().Prompt
+	require.Contains(t, deb, "stands in for the host, a Debian or Ubuntu machine on which")
+	rpm := linuxPackagesSpecOrFail(t, LinuxPackagesRPMJavaDash0ID).scenario().Prompt
+	require.Contains(t, rpm, "stands in for the host, a Red Hat Enterprise Linux 9 machine on which")
+}
+
+// TestLinuxPackagesUBIFixturesMatchTheirApplications keeps the application
+// files of every UBI fixture identical to the fixture it is the twin of, so
+// the DEB and RPM scenarios of a runtime instrument the same application.
+func TestLinuxPackagesUBIFixturesMatchTheirApplications(t *testing.T) {
+	root := testutil.RepoRoot(t)
+	twins := map[string]linuxPackagesFixture{}
+	for _, spec := range linuxPackagesSpecs {
+		if spec.fixture.host == linuxPackagesDebian {
+			twins[spec.fixture.language] = spec.fixture
+		}
+	}
+	for _, spec := range linuxPackagesSpecs {
+		if spec.fixture.host != linuxPackagesRHEL {
+			continue
+		}
+		deb, ok := twins[spec.fixture.language]
+		require.True(t, ok, "%s has no DEB twin", spec.id)
+		require.Equal(t, deb.appFiles, spec.fixture.appFiles, spec.id)
+		require.Equal(t, deb.serviceName, spec.fixture.serviceName, spec.id)
+		for _, rel := range spec.fixture.appFiles {
+			want, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(deb.dir), filepath.FromSlash(rel)))
+			require.NoError(t, err)
+			got, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(spec.fixture.dir), filepath.FromSlash(rel)))
+			require.NoError(t, err)
+			require.Equal(t, string(want), string(got), "%s differs between %s and %s", rel, deb.dir, spec.fixture.dir)
+		}
+	}
+}
+
 func TestLinuxPackagesPromptListsEditableFiles(t *testing.T) {
 	ruby := linuxPackagesSpecOrFail(t, LinuxPackagesRubyDash0ID).scenario().Prompt
 	require.Contains(t, ruby, "dependency manifests (Gemfile)")
@@ -104,6 +140,12 @@ func TestCheckLinuxPackagesProbe(t *testing.T) {
 		require.NoError(t, checkLinuxPackagesProbe(dash0, out))
 		out = preload + "opentelemetry-injector installed\nopentelemetry-python-autoinstrumentation installed\n"
 		require.NoError(t, checkLinuxPackagesProbe(upstream, out))
+	})
+
+	t.Run("passes with packages from the rpm database", func(t *testing.T) {
+		rpm := linuxPackagesSpecOrFail(t, LinuxPackagesRPMPythonDash0ID)
+		out := preload + "dash0-keyring installed\ndash0-injector installed\ndash0-python-autoinstrumentation installed\n"
+		require.NoError(t, checkLinuxPackagesProbe(rpm, out))
 	})
 
 	t.Run("fails without the injector in the preload list", func(t *testing.T) {

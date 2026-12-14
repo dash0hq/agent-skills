@@ -9,7 +9,8 @@
 //	evalhelper probe <url> [count]
 //	    Traffic driver: performs count (default 3) successful GET requests
 //	    against url, retrying until the target is ready or PROBE_TIMEOUT
-//	    (default 60s) elapses. Exits non-zero when the requests cannot be
+//	    (default 60s) elapses. Reads every response body to the end.
+//	    Exits non-zero when the requests cannot be
 //	    completed, failing the scenario's Run hook.
 //	    PROBE_TRACEPARENT optionally supplies an incoming W3C traceparent.
 //
@@ -18,6 +19,7 @@ package main
 
 import (
 	"fmt"
+	"io"
 	"log"
 	"net/http"
 	"os"
@@ -105,7 +107,17 @@ func probe(url string, count int) error {
 			time.Sleep(500 * time.Millisecond)
 			continue
 		}
+		// Read the body to the end before closing it, like a real client.
+		// Closing it unread drops the connection while the server may still
+		// be finishing the response: Next.js 16.4.4 and later then never end
+		// the request's root SERVER span, so it is never exported.
+		_, err = io.Copy(io.Discard, resp.Body)
 		_ = resp.Body.Close()
+		if err != nil {
+			lastErr = fmt.Errorf("read response body: %w", err)
+			time.Sleep(500 * time.Millisecond)
+			continue
+		}
 		if resp.StatusCode != http.StatusOK {
 			lastErr = fmt.Errorf("status %d", resp.StatusCode)
 			time.Sleep(500 * time.Millisecond)

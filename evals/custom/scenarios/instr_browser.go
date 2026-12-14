@@ -82,6 +82,9 @@ func fixtureHooks(fix *DockerFixture, sc harness.Scenario) harness.FixtureHooks 
 	if sc.ID == RustResourceID {
 		return fix.ResourceOverrideHooks(rustResourceOverrides)
 	}
+	if spec, ok := linuxPackagesSpecFor(sc.ID); ok {
+		return fix.LinuxPackagesHooks(spec)
+	}
 	return fix.Hooks()
 }
 

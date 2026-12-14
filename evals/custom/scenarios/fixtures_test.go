@@ -40,6 +40,7 @@ var nonServiceFixtures = map[string]string{
 	"evals/custom/fixtures/collector-workspace": "Collector config workspace the agent edits (U5); no service contract",
 	"evals/custom/fixtures/k8s":                 "Kubernetes manifests and workspaces the agent edits (U6); no service contract",
 	"evals/custom/fixtures/lambda":              "AWS CDK apps deploying Lambda functions the agent instruments; no service contract",
+	"evals/custom/fixtures/linux-packages":      "host variants of the service fixtures for the Linux system package scenarios (Debian Node.js and .NET hosts, and a Red Hat UBI 9 host per runtime); see its README",
 }
 
 // preInstrumentedFixtures lists service fixtures that deviate from the

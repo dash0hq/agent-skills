@@ -110,6 +110,7 @@ Covers backend and browser instrumentation across multiple languages.
 - Resources (service identity, environment, Kubernetes attributes)
 - Kubernetes (downward API, pod spec, Collector enrichment)
 - AWS Lambda (upstream OTel layers, Dash0 Lambda Extension, wrappers, manual SDK)
+- Linux system packages (upstream OpenTelemetry packages, Dash0 packages, injector, `default_env.conf`)
 - Metrics (instrument types, naming, units, cardinality)
 - Logs (structured logging, severity, trace correlation)
 - Node.js (auto-instrumentation, environment variables, Kubernetes)

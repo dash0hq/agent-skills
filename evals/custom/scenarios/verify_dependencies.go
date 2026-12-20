@@ -71,7 +71,7 @@ func PythonRetiredInstrumentationUpgrade() harness.Scenario {
 			"skills/otel-instrumentation/rules/sdks/python.md",
 		},
 		FixturePath: "evals/custom/fixtures/python-elasticsearch-service",
-		Prompt: `The Python Flask HTTP service in the current directory is already instrumented with OpenTelemetry through zero-code auto-instrumentation: the dependencies are pinned in requirements.txt and the container command runs opentelemetry-instrument. Upgrade its OpenTelemetry dependencies to the newest published releases, using the otel-instrumentation skill (dash0-agent-skills:otel-instrumentation).
+		Prompt: `The Python Flask HTTP service in the current directory is already instrumented with OpenTelemetry: the dependencies are pinned in requirements.txt, and telemetry.py, which app.py imports first, sets up the SDK in code. Upgrade its OpenTelemetry dependencies to the newest published releases, using the otel-instrumentation skill (dash0-agent-skills:otel-instrumentation).
 
 Upgrade goals:
 - Move to the newest published OpenTelemetry SDK and matching instrumentation releases.

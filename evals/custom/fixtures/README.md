@@ -32,7 +32,8 @@ The contract lint in `evals/scenarios/fixtures_test.go` encodes this list as `br
 ## Pre-instrumented fixture exception
 
 Most fixtures start from zero so the agent adds instrumentation; a pre-instrumented fixture inverts that for scenarios whose task is changing existing instrumentation (today: the dependency-upgrade scenario, where the fixture pins an OpenTelemetry release line containing a retired instrumentation package).
-Such a fixture follows the full service contract except the "no OpenTelemetry dependencies" clause, and its instrumentation must be zero-code where the language allows it, so the application source stays plain and the dependency manifest plus container command carry the whole instrumentation surface.
+Such a fixture follows the full service contract except the "no OpenTelemetry dependencies" clause, and its instrumentation takes the form the skills prescribe for the language.
+Where that is an in-code setup, as for Python, keep it in a separate setup module that the application imports first, so the rest of the application source stays plain and the dependency manifest plus the setup module carry the whole instrumentation surface.
 
 The contract lint encodes these fixtures as `preInstrumentedFixtures` in `evals/scenarios/fixtures_test.go`, each entry naming the scenario premise that needs the pre-existing instrumentation; every other lint clause still applies to them.
 

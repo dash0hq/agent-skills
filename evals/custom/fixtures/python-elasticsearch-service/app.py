@@ -1,14 +1,17 @@
-# Eval fixture: Python (Flask) HTTP service pre-instrumented through
-# zero-code auto-instrumentation — the dependency pins in requirements.txt
-# and the container command carry the instrumentation; this file stays plain
-# application code (see evals/fixtures/README.md, "Pre-instrumented fixture
-# exception", and the upgrade scenario built on this fixture for why the
-# dependency set is the interesting part). It serves GET /checkout, performs
+# Eval fixture: Python (Flask) HTTP service pre-instrumented with an in-code
+# OpenTelemetry setup — the dependency pins in requirements.txt and the
+# telemetry.py setup module, imported first below, carry the instrumentation;
+# the rest of this file stays plain application code (see
+# evals/fixtures/README.md, "Pre-instrumented fixture exception", and the
+# upgrade scenario built on this fixture for why the dependency set is the
+# interesting part). It serves GET /checkout, performs
 # one outbound HTTP call to DOWNSTREAM_URL while handling it, and best-effort
 # indexes the order in Elasticsearch. The Elasticsearch host is synthetic and
 # unreachable at eval time; the indexing call fails fast and is caught, so
 # the service contract is unaffected. Listens on PORT (default 8080) and uses
 # only obviously synthetic data (user@example.test, TEST-0001).
+import telemetry  # noqa: F401  # first import: configures OpenTelemetry
+
 import logging
 import os
 import urllib.request

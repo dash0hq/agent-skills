@@ -139,6 +139,32 @@ Mixing these (e.g., using `url.full` on server spans or `url.path` on client spa
 | `server.address` | string | Required | `net.peer.name` |
 | `server.port` | int | Required | `net.peer.port` |
 
+#### GenAI
+
+These attributes apply to model-call spans (`chat`, `text_completion`, `generate_content`, `embeddings`).
+They come from the separate [GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai), which has `Development` status and its own version line; see [GenAI conventions versioning](./versioning.md#genai-conventions-versioning).
+
+| Current Attribute | Type | Req | Previous Name |
+|---|---|---|---|
+| `gen_ai.operation.name` | string | Required | *(new)* |
+| `gen_ai.provider.name` | string | Required | `gen_ai.system` |
+| `gen_ai.request.model` | string | Conditionally required | `gen_ai.request.model` (unchanged) |
+| `gen_ai.conversation.id` | string | Conditionally required | *(new)* |
+| `gen_ai.request.seed` | int | Conditionally required | `gen_ai.openai.request.seed` |
+| `gen_ai.output.type` | string | Conditionally required | `gen_ai.openai.request.response_format` |
+| `gen_ai.response.model` | string | Recommended | `gen_ai.response.model` (unchanged) |
+| `gen_ai.response.id` | string | Recommended | `gen_ai.response.id` (unchanged) |
+| `gen_ai.response.finish_reasons` | string[] | Recommended | `gen_ai.response.finish_reasons` (unchanged) |
+| `gen_ai.usage.input_tokens` | int | Recommended | `gen_ai.usage.prompt_tokens` |
+| `gen_ai.usage.output_tokens` | int | Recommended | `gen_ai.usage.completion_tokens` |
+| `gen_ai.input.messages`, `gen_ai.output.messages` | structured | Opt-in | `gen_ai.prompt`, `gen_ai.completion` (removed) |
+| `server.address` | string | Recommended | `server.address` (unchanged) |
+| `error.type` | string | Conditionally required | *(new)* |
+
+Set `gen_ai.input.messages`, `gen_ai.output.messages`, `gen_ai.system_instructions`, `gen_ai.tool.definitions`, `gen_ai.tool.call.arguments`, and `gen_ai.tool.call.result` only when content capture is enabled: they hold prompts, responses, and tool payloads.
+Record them as structured values, never as JSON strings.
+For agent, tool, retrieval, and MCP spans, the span names, the metrics, and the content-capture policy, follow the [otel-instrumentation genai rule](../../otel-instrumentation/rules/genai.md).
+
 #### Error
 
 | Attribute | Type | Notes |
@@ -237,9 +263,12 @@ Before creating a custom attribute, check if it belongs to an existing namespace
 
 | Namespace | Covers |
 |---|---|
-| `gen_ai` | Generative AI: model, provider, token usage, tool calls |
-| `openai` | OpenAI-specific: API type, service tier |
-| `mcp` | Model Context Protocol: tool interactions |
+| `gen_ai` | Generative AI: model, provider, token usage, tool calls, agents, conversations |
+| `openai` | OpenAI-specific: response system fingerprint |
+| `mcp` | Model Context Protocol: method, session, protocol version |
+
+The `gen_ai`, `openai`, and `mcp` namespaces are defined in the separate [GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai), versioned independently from `v0.1.0`, not in the main semantic conventions release.
+See the [otel-instrumentation genai rule](../../otel-instrumentation/rules/genai.md) for the span types, required attributes, and metrics.
 
 ### CI/CD and source control
 

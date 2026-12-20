@@ -46,6 +46,7 @@ Evaluate each against your compliance requirements before including them in tele
 | Usernames / display names | Never as attributes | Use an opaque `user.id` instead |
 | `url.full` | Spans | Strip or redact query parameters that carry tokens, session IDs, or user-supplied input — see [URL sanitization](#url-sanitization) |
 | Request and response bodies | Never as attributes | Bodies may contain arbitrary user input; log a content hash or size if body tracking is needed |
+| GenAI prompts, responses, and tool arguments (`gen_ai.input.messages`, `gen_ai.output.messages`, `gen_ai.tool.call.arguments`, `gen_ai.tool.call.result`, and related attributes) | Spans, only in environments that are not production | Off by default; enable only under the conditions in [content capture](./genai.md#content-capture) |
 | `db.query.text` | Spans | Only if the query is not parameterized; never include literal parameter values — see [database query sanitization](#database-query-sanitization) |
 
 ## Sanitization patterns

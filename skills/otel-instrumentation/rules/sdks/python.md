@@ -420,7 +420,8 @@ Call the instrumentor in `configure_telemetry()` unless the table says to call i
 | logging (stdlib) | `opentelemetry-instrumentation-logging` | `LoggingInstrumentor().instrument()`, see [exporting logs over OTLP](#exporting-logs-over-otlp) |
 
 Import each class from `opentelemetry.instrumentation.<module>`, where `<module>` is the package name after `opentelemetry-instrumentation-` with dashes replaced by underscores (for example `opentelemetry.instrumentation.aiohttp_client`).
-For generative AI libraries, use [OpenLLMetry](https://github.com/traceloop/openllmetry) or [OpenLit](https://github.com/openlit/openlit).
+For generative AI libraries such as `openai`, install the `opentelemetry-instrumentation-genai-*` packages per [genai](../genai.md#auto-instrumentation-packages).
+`opentelemetry-bootstrap` can still suggest the retired `opentelemetry-instrumentation-openai-v2`; uninstall it if bootstrap installed it.
 Refer to the [OpenTelemetry registry](https://opentelemetry.io/ecosystem/registry/?language=python) for the complete list, and verify every package per [verifying dependencies](#verifying-dependencies).
 
 ## Database query parameters

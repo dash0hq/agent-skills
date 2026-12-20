@@ -6,20 +6,45 @@
 #
 # Packages complete examples import, plus the type checker; pin the latest
 # release, which is what the skills tell agents to install:
+flask==3.1.3
 mypy==2.4.1
 opentelemetry-api==1.45.2
+opentelemetry-exporter-otlp-proto-http==1.45.2
+opentelemetry-instrumentation-flask==0.66b2
+opentelemetry-instrumentation-logging==0.66b2
 opentelemetry-instrumentation-psycopg2==0.66b2
+opentelemetry-instrumentation-requests==0.66b2
+opentelemetry-sdk==1.45.2
 python-json-logger==4.2.0
+requests==2.34.2
 structlog==26.1.0
 
 # Transitive dependencies of the packages above:
 ast_serialize==0.13.1
+blinker==1.9.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+googleapis-common-protos==1.76.0
+idna==3.22
+itsdangerous==2.2.0
+Jinja2==3.1.6
 librt==0.17.0
+MarkupSafe==3.0.4
 mypy_extensions==1.2.0
+opentelemetry-exporter-http-transport==0.66b2
+opentelemetry-exporter-otlp-common==0.66b2
+opentelemetry-exporter-otlp-proto-common==1.45.2
 opentelemetry-instrumentation==0.66b2
 opentelemetry-instrumentation-dbapi==0.66b2
+opentelemetry-instrumentation-wsgi==0.66b2
+opentelemetry-proto==1.45.2
 opentelemetry-semantic-conventions==0.66b2
+opentelemetry-util-http==0.66b2
 packaging==26.4
 pathspec==1.1.1
+protobuf==7.37.0
 typing_extensions==4.16.0
+urllib3==2.8.0
+Werkzeug==3.1.9
 wrapt==2.5.2

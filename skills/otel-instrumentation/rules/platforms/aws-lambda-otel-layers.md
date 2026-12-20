@@ -139,7 +139,7 @@ Pick the row for the runtime, then follow the matching section below.
 | Ruby | Every instrumentation in `opentelemetry-instrumentation-all` | `OTEL_RUBY_INSTRUMENTATION_<NAME>_ENABLED=false` | `OTEL_RUBY_INSTRUMENTATION_<NAME>_ENABLED=true` | Not applicable — the layer calls `use_all` over its own bundle |
 
 The decisive difference is **Python versus Node.js**.
-On Python the layer only puts `/opt/python` on `PYTHONPATH` and runs `opentelemetry-instrument`, which discovers instrumentors through setuptools entry points across the whole path — so `/var/task` counts and a package installed into the deployment bundle is picked up.
+On Python the layer only puts `/opt/python` on `PYTHONPATH` and starts its auto-instrumentation wrapper, which discovers instrumentors through setuptools entry points across the whole path — so `/var/task` counts and a package installed into the deployment bundle is picked up.
 On Node.js the layer loads the instrumentation copies it bundles and never looks at the function's `node_modules`, so installing an instrumentation package into the function has no effect at all.
 
 Go, .NET, and Rust have no instrumentation layer, so there is nothing to switch: the instrumentation set is exactly the list registered in code — see [runtimes without an auto-instrumentation layer](./aws-lambda.md#runtimes-without-an-auto-instrumentation-layer).
@@ -208,7 +208,7 @@ python3 -c "from importlib.metadata import entry_points; print([e.name for e in 
 ```
 
 To instrument a library the layer does not ship, install the instrumentation package **into the function's deployment package**.
-`opentelemetry-instrument` discovers instrumentors through the `opentelemetry_instrumentor` entry point group across the whole of `sys.path`, and `/var/task` is on `sys.path`, so a package installed next to the handler is loaded exactly like a bundled one.
+The layer's wrapper discovers instrumentors through the `opentelemetry_instrumentor` entry point group across the whole of `sys.path`, and `/var/task` is on `sys.path`, so a package installed next to the handler is loaded exactly like a bundled one.
 
 ```bash
 # Pin the SAME version as the layer's instrumentation packages -- read it from

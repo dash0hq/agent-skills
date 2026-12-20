@@ -62,7 +62,7 @@ The skill activates automatically when working on observability tasks.
 | [linux-packages-dash0](./rules/platforms/linux-packages-dash0.md) | HIGH | Path B — Dash0 packages, shipped declarative configuration, Rack middleware |
 | [nodejs](./rules/sdks/nodejs.md) | HIGH | Node.js auto-instrumentation setup |
 | [go](./rules/sdks/go.md) | HIGH | Go instrumentation setup |
-| [python](./rules/sdks/python.md) | HIGH | Python auto-instrumentation setup |
+| [python](./rules/sdks/python.md) | HIGH | Python SDK setup in code |
 | [java](./rules/sdks/java.md) | HIGH | Java auto-instrumentation setup |
 | [dotnet](./rules/sdks/dotnet.md) | HIGH | .NET auto-instrumentation setup |
 | [ruby](./rules/sdks/ruby.md) | HIGH | Ruby instrumentation setup |

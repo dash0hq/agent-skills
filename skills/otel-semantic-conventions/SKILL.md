@@ -1,6 +1,6 @@
 ---
 name: otel-semantic-conventions
-description: OpenTelemetry Semantic Conventions expert. Use when selecting, applying, or reviewing telemetry attributes. Triggers on tasks involving attribute selection, semantic convention compliance, attribute migration, or custom attribute decisions. Covers the attribute registry, naming patterns, attribute placement, and versioning. For span names, span kinds, and span status codes, see the otel-instrumentation skill.
+description: OpenTelemetry Semantic Conventions expert. Use when selecting, applying, or reviewing telemetry attributes. Triggers on tasks involving attribute selection, semantic convention compliance, attribute migration, or custom attribute decisions. Covers the attribute registry, naming patterns, attribute placement, versioning, and the GenAI conventions that live in their own repository. For span names, span kinds, and span status codes, see the otel-instrumentation skill.
 metadata:
   author: dash0
   version: '1.0.0'
@@ -10,6 +10,7 @@ metadata:
 
 This skill governs correct selection, placement, and validation of telemetry attributes and metric instruments according to the OpenTelemetry Semantic Conventions specification.
 For span naming, span kinds, and span status codes, see the [otel-instrumentation](../otel-instrumentation/) skill.
+For GenAI and agent span types, metrics, and content capture, see the [otel-instrumentation genai rule](../otel-instrumentation/rules/genai.md).
 
 The [Attribute Registry](https://opentelemetry.io/docs/specs/semconv/registry/attributes/) is the single source of truth for all defined attributes.
 
@@ -17,8 +18,8 @@ The [Attribute Registry](https://opentelemetry.io/docs/specs/semconv/registry/at
 
 | Rule                                | Description                                                           | Use Case                                                        |
 |-------------------------------------|-----------------------------------------------------------------------|-----------------------------------------------------------------|
-| [attributes](./rules/attributes.md) | Attribute registry, selection, placement, common attributes by domain | Choosing or reviewing attributes; HTTP/DB/messaging/RPC attributes; attribute placement (resource vs span) |
-| [versioning](./rules/versioning.md) | Semconv versioning, stability, migration                              | Semconv version migration                                       |
+| [attributes](./rules/attributes.md) | Attribute registry, selection, placement, common attributes by domain | Choosing or reviewing attributes; HTTP/DB/messaging/RPC/GenAI attributes; attribute placement (resource vs span) |
+| [versioning](./rules/versioning.md) | Semconv versioning, stability, migration                              | Semconv version migration; GenAI convention renames             |
 | [dash0](./rules/dash0.md)           | Dash0 derived attributes and feature dependencies                     | Dash0 derived attributes                                        |
 
 ## Official documentation

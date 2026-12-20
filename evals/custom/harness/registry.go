@@ -61,6 +61,7 @@ var defaultRuleClassification = map[string]RuleClassification{
 	// otel-instrumentation — shared: cross-cutting files affect every SDK
 	// scenario.
 	"skills/otel-instrumentation/rules/capture-database-query-parameters.md": {Class: ClassificationShared},
+	"skills/otel-instrumentation/rules/genai.md":                             {Class: ClassificationShared},
 	"skills/otel-instrumentation/rules/logs.md":                              {Class: ClassificationShared},
 	"skills/otel-instrumentation/rules/metrics.md":                           {Class: ClassificationShared},
 	"skills/otel-instrumentation/rules/resolve-values.md":                    {Class: ClassificationShared},

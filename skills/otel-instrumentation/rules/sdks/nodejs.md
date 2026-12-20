@@ -337,6 +337,7 @@ The auto-instrumentation package automatically instruments:
 | Logging | pino, winston, bunyan |
 | GraphQL | graphql |
 | gRPC | @grpc/grpc-js |
+| AI/LLM | openai, @anthropic-ai/sdk — see [genai](../genai.md#auto-instrumentation-packages) for versions and limits |
 
 Refer to [OpenTelemetry documentation](https://opentelemetry.io/ecosystem/registry/?language=js) for the complete list.
 

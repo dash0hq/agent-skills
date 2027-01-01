@@ -6,9 +6,9 @@
 #
 # Packages complete examples import, plus the type checker; pin the latest
 # release, which is what the skills tell agents to install:
-mypy==2.4.1
-opentelemetry-api==1.45.2
-opentelemetry-instrumentation-psycopg2==0.66b2
+mypy==2.5.0
+opentelemetry-api==1.46.2
+opentelemetry-instrumentation-psycopg2==0.67b2
 python-json-logger==4.2.0
 structlog==26.1.0
 
@@ -16,9 +16,9 @@ structlog==26.1.0
 ast_serialize==0.13.1
 librt==0.17.0
 mypy_extensions==1.2.0
-opentelemetry-instrumentation==0.66b2
-opentelemetry-instrumentation-dbapi==0.66b2
-opentelemetry-semantic-conventions==0.66b2
+opentelemetry-instrumentation==0.67b2
+opentelemetry-instrumentation-dbapi==0.67b2
+opentelemetry-semantic-conventions==0.67b2
 packaging==26.4
 pathspec==1.1.1
 typing_extensions==4.16.0

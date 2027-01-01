@@ -5,6 +5,6 @@
 #   bundle lock --add-platform ruby x86_64-linux aarch64-linux
 source "https://rubygems.org"
 
-gem "opentelemetry-instrumentation-all", "0.102.0"
-gem "opentelemetry-sdk", "1.13.1"
-gem "semantic_logger", "5.3.0"
+gem "opentelemetry-instrumentation-all", "0.103.0"
+gem "opentelemetry-sdk", "1.14.0"
+gem "semantic_logger", "6.0.0"

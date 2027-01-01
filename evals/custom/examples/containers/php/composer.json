@@ -4,9 +4,9 @@
     "license": "MIT",
     "require": {
         "php": ">=8.3",
-        "monolog/monolog": "3.13.0",
-        "open-telemetry/api": "1.13.0",
-        "open-telemetry/sdk": "1.18.0"
+        "monolog/monolog": "3.14.0",
+        "open-telemetry/api": "1.14.0",
+        "open-telemetry/sdk": "1.21.0"
     },
     "config": {
         "platform": {
@@ -16,6 +16,6 @@
         "sort-packages": true
     },
     "require-dev": {
-        "phpstan/phpstan": "2.3.7"
+        "phpstan/phpstan": "2.4.1"
     }
 }
